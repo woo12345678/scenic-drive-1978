@@ -1,0 +1,5 @@
+*.bin binary
+*.jpg binary
+*.js -text
+*.html -text
+*.md text eol=lf

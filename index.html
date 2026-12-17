@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no"><title>그해의 길 · 1978 — DOORIAN</title>
+<meta name="description" content="옛 한국의 여름과 일본의 봄을 달리는 드라이빙 게임. 호숫가에 차를 세우고 여우비와 노을을 기다려 보세요.">
+<meta property="og:title" content="그해의 길 · 1978">
+<meta property="og:image" content="https://woo12345678.github.io/scenic-drive-1978/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="game-e51bc61e53da5a.js" as="script">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23182122' rx='7'/%3E%3Ccircle cx='20' cy='12' r='7' fill='%23ffc477'/%3E%3Cpath d='M3 28L13 14 19 20 24 15 30 28' fill='%23fff1dc'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#fffaf0;--amber:#ffce86;--mist:#dae1dd;--line:#ffffff40;--pad:clamp(28px,5.15vw,110px)}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#111717;color:var(--ink);font:500 clamp(14px,.95vw,18px)/1.5 'Noto Sans KR','Malgun Gothic',sans-serif;user-select:none}
+body{touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,input{font:inherit;color:inherit}button{appearance:none;cursor:pointer;border:none;padding:0;background:none;transition:color .18s,background .18s,border-color .18s;white-space:nowrap}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:5px}
+button:active{transform:translateY(1px)}
+button:hover{color:var(--amber)}
+button:disabled{opacity:.4}
+h1,h2,p{margin:0}
+.hide,[hidden]{display:none!important}
+.serif,h1,h2{font-family:'Noto Serif KR','Batang','Noto Serif CJK KR',serif}
+.latin{font:600 11px/1.2 Arial,sans-serif;letter-spacing:.24em}
+svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+#front,#loading,#panel,#guide{position:fixed;inset:0}
+#front{background:linear-gradient(90deg,rgba(6,16,15,.79),rgba(6,15,14,.47) 29%,transparent 62%),linear-gradient(0deg,#0a120faf,transparent 26%,transparent 77%,#19202342);display:flex;flex-direction:column;justify-content:center;align-items:start;padding:6vh var(--pad);pointer-events:none}
+#front>*{pointer-events:auto}
+#front .deck{display:flex;align-items:center;gap:16px;font-size:clamp(10px,.82vw,14px);letter-spacing:.3em;color:#f7ddaf}
+.deck:before{content:"";display:block;width:2.45em;background:currentColor;height:1px}
+h1{font-size:clamp(56px,min(6vw,11vh),130px);font-weight:600;letter-spacing:-.07em;line-height:1.45;text-shadow:0 4px 24px #10141638;margin:1.1vh 0 1vh}
+#front p{font-size:clamp(14px,1.11vw,21px);font-weight:400;letter-spacing:.06em;color:#ffffffe6}
+.routes{margin:6vh 0 0;display:flex;gap:1.75em}
+.routes button{display:grid;gap:.42em;justify-items:start;padding:.5em .15em .98em;border-bottom:2px solid #ffffff54;color:#ffffffb0;letter-spacing:.02em;min-width:8.8em}
+.routes button.sel,.routes button:hover{color:var(--ink);border-color:var(--amber)}
+.routes b{font-size:1.29em;font-weight:600}
+.routes small{font-size:.86em;font-weight:400;letter-spacing:.03em}
+.actions{margin-top:4vh;display:flex;gap:.85em}
+.primary,.secondary{font-size:1.05em;padding:.93em 1.5em;min-width:8.7em;border:1px solid var(--line);color:var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;gap:.91em;font-weight:600;background:#0a101143}
+.primary{background:#ffedcc;color:#1f2522;border-color:transparent}
+.primary:hover{background:white;color:#24271f}
+.secondary:hover{background:#1924268f;border-color:#ffffff90}
+#frontFooter{position:absolute;bottom:5.8vh;left:var(--pad);right:var(--pad);display:flex;gap:1.8em;align-items:center;font-size:.9em;text-shadow:0 1px 5px #000}
+#frontFooter button{display:flex;align-items:center;gap:.65em}
+.rightTag{margin-left:auto;display:flex;gap:1em;align-items:center}
+#loading{z-index:20;background:#101918;display:grid;place-items:center;transition:opacity .4s}
+#loading.fade{opacity:0;pointer-events:none}
+.pack{display:flex;flex-direction:column;align-items:center;gap:1.2em}
+.pack .serif{font-size:2.75em;letter-spacing:.075em}
+.pack span{font-size:.92em;color:#fff9;letter-spacing:.11em}
+.track{height:2px;width:260px;background:#e9d6af28;margin:1em 0}
+#bar{height:100%;background:var(--amber);width:1%;transition:width .25s}
+#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 6px #000b;background:linear-gradient(0deg,#05100f70,transparent 22%)}
+#location{position:absolute;left:3.25vw;bottom:5.1vh;display:flex;align-items:center;gap:1.1em}
+#mini{width:clamp(84px,8vw,162px);height:auto;filter:drop-shadow(0 2px 3px #0009)}
+#location div{display:grid;gap:.26em}
+#where{font-size:1.24em;font-weight:600}
+#odo{font-size:.76em;color:#fff9ea;letter-spacing:.15em}
+#speedometer{position:absolute;right:4.1vw;bottom:5.1vh;display:flex;align-items:end;gap:.72em}
+#speed{font:300 clamp(54px,4.46vw,97px)/.94 'Segoe UI',Arial;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#speedometer>div{display:grid;gap:.3em;justify-items:start;padding-bottom:.15em}
+#gear{font:600 1.22em/1 'Segoe UI';color:#fff4d5}
+#speedometer .latin,#odo{font-weight:500;letter-spacing:.135em}
+#status{position:absolute;top:4.5vh;left:50%;transform:translateX(-50%);background:#0b121184;border-radius:32px;padding:.53em 1.2em;font-size:.88em;backdrop-filter:blur(10px)}
+#toast,#tip{position:absolute;left:50%;transform:translateX(-50%);background:#101817c9;border:1px solid #ffffff16;backdrop-filter:blur(10px);border-radius:4px;text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .32s}
+#tip{bottom:5.5vh;padding:.75em 1.18em;font-size:.89em}
+#toast{top:13.8vh;font-size:.97em;padding:.57em 1.08em;z-index:15;opacity:0}
+kbd{font:600 .9em 'Segoe UI';padding:.1em .4em;border:1px solid #ffffff55;background:#ffffff12;border-radius:.28em;margin-right:.26em;color:#fff8e5}
+#panel,#guide{display:flex;align-items:center;justify-content:center;background:#09100f70;backdrop-filter:blur(11px);z-index:10}
+.sheet{background:#13201ffd;border:1px solid #ffffff21;box-shadow:0 15px 65px #060c0d36;border-radius:10px;width:min(93vw,845px);max-height:94vh;overflow:auto;padding:clamp(20px,4.4vh,47px) clamp(23px,3.1vw,50px)}
+.row,.between{display:flex;align-items:center;gap:.72em}.between{justify-content:space-between}
+.sheet h2{font-size:2.15em;font-weight:600;letter-spacing:-.07em}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:3em;margin:3.6vh 0}
+.head{display:block;font-weight:500;font-size:.84em;color:#e8cf9c;letter-spacing:.074em;margin-bottom:.94em}
+#stops{display:grid;grid-template-columns:1fr 1fr;gap:.38em}
+#stops button{display:flex;align-items:center;gap:.72em;padding:.66em .45em;border-bottom:1px solid #ffffff21;font-size:.925em;text-align:left}
+#stops small{font:400 .86em Arial;letter-spacing:.05em;color:#f2dab882}
+#stops .sel{color:var(--amber)}
+#stops button:hover{background:#ffffff0a}
+.pills{display:flex;gap:.3em;margin-bottom:1.45em}
+.pills button{flex:1;padding:.55em .65em;border:1px solid #ffffff33;border-radius:.28em;font-size:.89em}
+.pills button.sel{background:#f8e7c9;border-color:transparent;color:#1c221d}
+.swatches{display:flex;gap:1.18em;margin:1em .25em 1.65em}
+.swatches button{border-radius:50%;width:1.7em;height:1.7em;box-shadow:0 0 0 1px #ffffff42 inset}
+.swatches button.sel{outline:1px solid #fff9df;outline-offset:4px}
+.misc{display:flex;gap:.55em;flex-wrap:wrap;font-size:.87em}
+.misc button{background:#ffffff0c;padding:.55em .8em;border-radius:3px}
+#controls{display:grid;grid-template-columns:1fr 1fr;column-gap:3.3em;margin:2.5vh 0 3vh}
+#controls>div{display:flex;align-items:center;justify-content:space-between;padding:.73em .18em;border-bottom:1px solid #ffffff21}
+#guide p{font-weight:400;color:#fffb;font-size:.94em}
+.x{font-size:1.5em;font-weight:300}
+#photo{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.7em;white-space:nowrap;background:#101817cb;padding:.72em .9em .72em 1.32em;font-size:.94em;border-radius:.45em}
+#photo button{padding:.25em .8em;border-left:1px solid #ffffff33}
+#photo input{width:110px;accent-color:#e5c197}
+#touch{display:none}
+body.running #game{cursor:grab}
+body.clean #game{cursor:none}
+#hud button,#photo button{pointer-events:auto}
+#pauseBtn{font-size:.96em;position:absolute;top:4.3vh;right:3.5vw;color:#fff;background:#10181763;padding:.42em .82em;border-radius:3px}
+@media (pointer:coarse){#touch{display:flex;position:fixed;bottom:4vh;left:4%;right:4%;justify-content:space-between;pointer-events:none}#touch button{width:64px;height:64px;background:#1017178f;border:1px solid #fffb;border-radius:30%;pointer-events:auto;font-size:19px;touch-action:none}#location,#speedometer{bottom:calc(4vh + 82px)}#tip{display:none}}
+@media(max-width:820px),(max-height:570px){body{font-size:12px}.options{gap:1.6em}.sheet{padding:1.45em 1.8em}.deck{display:none}h1{font-size:46px}.routes{margin-top:3vh}#frontFooter .rightTag{display:none}#tip{font-size:11px}.primary,.secondary{min-width:7.5em;padding:.67em .96em}}
+@media(max-width:580px){.options,#controls{grid-template-columns:1fr}#tip{display:none}#front{background:linear-gradient(0deg,#061113ed,transparent);justify-content:flex-end;padding-bottom:15vh}#photo{flex-wrap:wrap;width:94vw;gap:.4em}.actions{gap:6px}.sheet{font-size:12px}.rightTag{display:none}}
+/* Scenic roadside stops */
+#front .actions{gap:.7em}
+#front .actions .secondary{min-width:0;padding-inline:1.15em;background:#121e1e61}
+#front .actions .secondary:hover{background:#122122b8}
+#restStart{gap:.75em}
+#calmDrive{position:absolute;top:4.3vh;left:3.5vw;display:flex;gap:.35em}
+#calmDrive button{display:flex;align-items:center;gap:.53em;font-size:.94em;background:#0d16146e;padding:.5em .88em;border-radius:4px;text-shadow:0 1px 4px #0008}
+#calmDrive button[aria-pressed=true],#calmDrive button:hover{background:#16211ec9;color:var(--amber)}
+#calmDrive svg,.skyBar svg{width:1.36em;height:1.36em}
+#rest,#softFade,#calmShade{inset:0;position:fixed}
+#rest{pointer-events:none;--edge:clamp(20px,3.95vw,96px);font-size:clamp(13px,1vw,18px)}
+.calmUI,#rest:before{transition:opacity 1.2s}
+#rest:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0c1719a3 0%,#0b141644 15%,transparent 34%,transparent 76%,#0b191753 89%,#0b161888 100%)}
+#rest.sleeping .calmUI,#rest.sleeping:before{opacity:0}
+#rest:not(.sleeping) .calmUI,#rest:not(.sleeping):before{transition-duration:.3s}
+#rest:not(.sleeping) .calmUI button,#rest:not(.sleeping) #volumePanel{pointer-events:auto}
+#rest button{display:flex;align-items:center;justify-content:center;gap:.63em;border-radius:5px;text-shadow:0 1px 6px #07141077}
+#rest button:hover{color:#fff3d7;background:#1b282789}
+#rest button[aria-pressed=true]{background:#ffedcc;color:#23302b;text-shadow:none}
+.restHeader,.restBottom{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between}
+.restHeader{top:4.8vh;align-items:flex-start}
+#spot{letter-spacing:.015em;text-shadow:0 2px 8px #102120bb}
+#season{font-size:.86em;letter-spacing:.19em}
+#spotName{font-size:clamp(28px,min(2.22vw,4.5vh),48px);font-weight:500;letter-spacing:-.042em}
+#spot .row{margin:.1em 0 .13em;gap:.4em}
+#spot .restIcon{font-size:1.2em;padding:.4em}
+#nextRide{padding:.46em .66em;font-size:.89em;color:#fff5db;background:#101a1961}
+#nextRide svg{width:.95em;height:.95em}
+.skyBar,#rituals,#volumePanel{display:flex;align-items:center;padding:.34em;gap:.12em;box-shadow:0 5px 25px #11191922;color:#fffaf0;border:1px solid #ffffff38;background:#0e1d1b91;backdrop-filter:blur(18px);border-radius:.62em}
+.skyBar button{padding:.59em .8em;font-size:.94em}
+.skyBar #restExit{margin-left:.38em;background:#fef2db29}
+#volumePanel{position:absolute;right:var(--edge);top:calc(4.8vh + 4.1em);padding:1.15em;gap:1em;display:grid;background:#10221fdb;min-width:19em}
+#volumePanel label{display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:.9em}
+#volumePanel input{accent-color:#fae3b7;width:10em;touch-action:none}
+#restMute{color:#f4d399;font-size:.91em}
+.restBottom{bottom:4.4vh;align-items:center;display:grid;grid-template-columns:1fr auto 1fr}
+#rituals{padding:.45em;background:#101d1bc2}
+#rituals button{padding:.75em 1em}
+#rituals i{height:1.45em;border-right:1px solid #fff4;margin:0 .4em}
+#rituals svg{width:1.44em;height:1.44em}
+#rituals #pour{background:#ffedcc;color:#26302c;text-shadow:none}
+#rituals #pour:hover{background:#fff}
+.stepSpot{justify-self:start;padding:.67em .6em;font-size:.99em}
+.stepSpot svg{width:1.45em;height:1.45em}
+#nextSpot{justify-self:end}
+#calmShade{z-index:11;display:grid;place-items:center;backdrop-filter:blur(9px);background:#0c15179c;animation:reveal .32s}
+.calmSheet{width:min(960px,94vw);padding:clamp(20px,3.5vh,42px) clamp(18px,2.6vw,52px);background:#172421f2;border-radius:.67em;border:1px solid #ffffff31;box-shadow:0 12px 64px #04100c54;max-height:94vh;overflow:auto;touch-action:pan-y;scrollbar-color:#ffffff44 transparent}
+.calmSheet h2{font-size:1.9em;font-weight:500;letter-spacing:-.04em}
+.calmSheet p{color:#fff9;line-height:1.8;font-size:.94em}
+.calmSheet .x{padding:0 .36em}
+#destList{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em;margin:3.4vh 0 3vh}
+#destList button{display:grid;gap:.5em;justify-items:start;text-align:left;border-bottom:1px solid #fff3;padding-bottom:.95em}
+#destList img{width:100%;aspect-ratio:1.23;object-fit:cover;background:#253c35;border-radius:.3em;margin-bottom:.32em}
+#destList button:hover{border-color:var(--amber)}
+#destList b{font-size:1.21em;font-weight:500}
+#destList small{font-size:.86em;color:#fff9;white-space:normal;word-break:keep-all;text-align:left}
+#stopFoot button{display:flex;align-items:center;gap:.6em;padding:.6em .2em}
+#driveNext{color:#f8d092}
+#postbox{width:min(810px,94vw,99vh)}
+#postbox.gridView{width:min(94vw,910px)}
+#paper{margin:2vh auto 0;max-width:100%;width:auto;max-height:52vh;box-shadow:0 6px 18px #040d0c69;display:block}
+#captionBox{margin-top:1.45em;background:#0813106b;border-bottom:1px solid #fff3}
+#caption{border:none;min-width:0;background:none;padding:.84em .95em;outline:none;flex:1;color:#fff4d6;user-select:text}
+#caption:focus{outline:1px solid #ffedcb7a}
+#suggest{padding:.84em .92em;font-size:.92em;color:var(--amber)}
+#actionsRow{margin-top:2.4vh}
+#actionsRow .row{margin-left:auto}
+#actionsRow .row button{padding:.78em 1.2em;font-size:.96em}
+#discard{color:#f2b5a4;margin-right:1.5em}
+#albumGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em;margin-top:2.3vh}
+#albumGrid p{grid-column:1/-1;padding:5vh 0;text-align:center}
+#albumGrid img{width:100%;max-height:36vh;object-fit:contain;display:block}
+#albumGrid button{transition:transform .3s}
+#albumGrid button:hover{transform:translateY(-3px)}
+#softFade{z-index:13;background:#1a2523;opacity:0;pointer-events:none}
+@keyframes reveal{from{opacity:0}}
+#breathGuide{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);height:clamp(118px,24vh,300px);aspect-ratio:1;display:grid;place-items:center;animation:reveal 1.5s}
+#petals,#petals:after,#petals b{position:absolute;border-radius:50%}
+#petals{inset:0;background:radial-gradient(#23312975,#243f3150 42%,transparent 69%)}
+#petals b{inset:14%;border:1px solid #fff8d882;box-shadow:0 0 14px #fffad626 inset;transform:rotate(var(--angle)) translateY(-20%)}
+#petals:after{content:'';inset:-3%;border:1px solid #fffad668}
+#breathWord{position:relative;color:white;font-size:clamp(16px,1.26vw,27px);font-family:'Batang',serif;text-shadow:0 1px 6px #17281f,0 0 16px #0d1c17;letter-spacing:.06em}
+@media(max-width:1090px){#rest{--edge:3vw}#rituals button{padding:.7em .8em}.stepSpot span{display:none}#rest .stepSpot{background:#13221d91}#rest .stepSpot svg{width:1.6em;height:1.6em}#calmDrive button{font-size:.88em}}
+@media(max-width:850px),(max-height:520px){#rest{font-size:12px}#rituals button{padding:.63em}#rest .skyBar button{padding:.63em}#spotName{font-size:22px}.skyBar span,#calmDrive button:not(#restRoad) span{display:none}#destList{gap:.94em}#calmDrive{left:2vw}#rest .stepSpot{padding:.5em}#panel .between{flex-wrap:wrap}.stepSpot svg{width:1.4em}#postbox{width:min(630px,94vw)}#actionsRow .row button{padding:.66em .75em;min-width:0}#captionBox{margin-top:1em}}
+@media(max-width:660px){#front .actions{gap:.48em}#front .actions button{font-size:.98em;min-width:0;padding:.88em 1em}#rest .restHeader{flex-wrap:wrap;gap:.6em}#rest .skyBar{margin-left:auto}#rest #rituals button{flex-direction:column;gap:.24em;padding:.54em .5em;font-size:.88em}#rituals i{margin:0 .13em}#destList,#albumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#calmDrive,.skyBar{gap:0}#calmDrive button{padding:.6em}#status{top:11vh}#stopFoot{flex-wrap:wrap}.restBottom{left:2vw;right:2vw}.stepSpot{font-size:.76em}#panel .row{flex-wrap:wrap}}
+@media(max-width:460px){#spot{order:1}#front .actions svg,#destList small{display:none}#rest .restHeader{top:2.7vh}.restBottom{grid-template-columns:auto auto auto}#rituals{padding:.25em}#rest #rituals button{padding:.55em .31em}#rest .stepSpot{padding:.39em}#stopFoot{font-size:.91em}#discard{margin-right:.42em}#rest .skyBar{margin:0}}
+@media(max-height:490px){#front{padding-top:2vh;padding-bottom:12vh}#front .deck{display:none}#front h1{font-size:35px}#frontFooter{bottom:3vh}.restBottom{bottom:3vh}#destList img{max-height:29vh}#paper{max-height:40vh}#season{display:none}}
+@media(prefers-reduced-motion:reduce){.calmUI,#rest:before,#calmShade,#breathGuide{transition:none;animation:none}}
+
+#sunPanel{position:absolute;right:calc(var(--edge) + 12.4em);top:calc(4.8vh + 4.1em);padding:1.12em;display:grid;gap:.83em;border:1px solid #fff3;border-radius:.65em;background:#142420db;backdrop-filter:blur(18px);pointer-events:auto}
+#restSuns{display:flex;gap:.26em}
+#restSuns button{padding:.6em .9em;background:#ffffff12;font-size:.94em}
+#rest #seeSunset{color:#ffdfaa;padding:.6em;border:1px solid #ffdfaa77}
+#seeSunset small{margin-left:auto;margin-right:.4em}
+#rest #closeSun{font-size:1.24em;padding:0 .4em}
+#rest #pickSpot{background:#0e1d1b4f;margin-left:.18em}
+#rest.sleeping{cursor:none}
+
+#rest #nextRide{background:#0e1d1b80}
+#controls kbd{white-space:nowrap}
+#panel,#guide,.sheet{touch-action:pan-y}
+#rest #nextRide:hover,#rest #pickSpot:hover{background:#0e1d1bbe}
+#stopFoot #driveNext{margin-left:auto}
+@media(max-width:850px){#sunPanel{right:var(--edge);top:calc(4vh + 4.6em)}#skyClock small{display:none}}
+
+#phase{letter-spacing:.025em} #loading .track{height:3px;border-radius:4px} #loading .pack{max-width:90vw;text-align:center}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.5M9 9h.5M13 9h.5M17 9h.5M5 12h.5M9 12h.5M13 12h.5M17 12h.5M8 15.5h8"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol></svg>
+<canvas id="game"></canvas>
+<div id="front">
+ <div class="deck latin">SCENIC DRIVE &nbsp; 1978</div>
+ <h1>그해의 길</h1>
+ <p id="flavor">한여름, 청솔리에서 솔재 너머까지</p>
+ <div class="routes"><button data-route="kr"><b>한국의 여름</b><small>청솔리 &nbsp; · &nbsp; 3.59 km</small></button><button data-route="jp"><b>일본의 봄</b><small>하나미 &nbsp; · &nbsp; 3.75 km</small></button></div>
+ <div class="actions"><button class="primary" id="restStart"><svg><use href="#teaIcon"/></svg>호숫가에서 쉬기</button><button class="secondary" id="start">직접 운전</button><button class="secondary" id="tour"><svg><use href="#play"/></svg>자동 주행</button></div>
+ <div id="frontFooter"><button id="when"><svg><use href="#sun"/></svg><span id="weather">여름 오후</span></button><button data-action="guide"><svg><use href="#keys"/></svg>조작법</button><button data-action="fullscreen"><svg><use href="#screen"/></svg>전체 화면</button><span class="rightTag latin">HAENUL &nbsp; 1600 GT</span></div>
+</div>
+<div id="hud" hidden>
+ <div id="location"><canvas id="mini" width="300" height="300"></canvas><div><span id="where" class="serif"></span><span id="odo" class="latin"></span></div></div>
+ <div id="speedometer"><span id="speed">0</span><div><b id="gear">D</b><span class="latin">KM/H</span></div></div>
+ <div id="calmDrive">
+  <button id="restRoad" title="여기서 쉬기 (B)"><svg><use href="#teaIcon"/></svg>쉬어가기</button>
+  <button id="driveRain" title="여우비 (V)" aria-label="여우비"><svg><use href="#rainIcon"/></svg></button>
+  <button id="drivePiano" title="피아노 (N)" aria-label="피아노"><svg><use href="#noteIcon"/></svg></button>
+ </div>
+ <button id="pauseBtn">Ⅱ &nbsp; 메뉴</button>
+ <div id="status" hidden>자동 주행</div><div id="tip"></div>
+</div>
+<div id="touch" hidden><div class="row"><button data-hold="KeyA">◀</button><button data-hold="KeyD">▶</button></div><div class="row"><button data-hold="KeyS">제동</button><button data-hold="KeyW">가속</button></div></div>
+<div id="photo" hidden><span>드래그로 회전 &nbsp; · &nbsp; 휠로 확대</span><label class="row">노출 <input type="range" id="ev" min="-1.8" max="1.8" value="0" step=".1"></label><button id="save">사진 저장</button><button id="exitPhoto">돌아가기</button></div>
+<div id="panel" hidden><div class="sheet">
+ <div class="between"><h2>잠시 쉬어가기</h2><div class="row"><button data-action="guide">조작법</button><span style="opacity:.3">|</span><button data-action="fullscreen">전체 화면</button></div></div>
+ <div class="options">
+  <div><span class="head">원하는 곳에서 출발</span><div id="stops"></div></div>
+  <div>
+   <span class="head">햇빛</span><div class="pills" id="timePick"></div>
+   <span class="head">차체 색상</span><div class="swatches" id="colors"></div>
+   <span class="head">화질 &nbsp; · &nbsp; 변경 시 코스 다시 불러오기</span><div class="pills" id="qualityPick"></div>
+   <div class="misc"><button id="assist"></button><button id="audio"></button><button id="reverse">방향 전환</button></div>
+  </div>
+ </div>
+ <div class="between"><button id="home">← &nbsp; 코스 선택</button><div class="row"><button class="secondary" id="pauseRest"><svg><use href="#mapIcon"/></svg>쉼터 선택</button><button class="secondary" id="pic">사진 모드</button><button class="primary" id="resume">계속 달리기 <svg><use href="#arrow"/></svg></button></div></div>
+</div></div>
+<div id="guide" hidden><div class="sheet">
+<div class="between"><h2>조작법</h2><button class="x" id="closeGuide">×</button></div>
+<div id="controls"></div>
+<p>쉼터에서는 드래그로 둘러보고 휠로 확대합니다. 더블클릭이나 R로 시점을 되돌릴 수 있습니다. 햇빛 메뉴에서는 90초 동안 노을을 감상할 수 있어요.</p>
+<p>자동 주행 중 가속이나 조향을 하면 직접 운전으로 바뀝니다. 멈춘 뒤 제동 키를 계속 누르면 후진합니다. 표준 게임패드는 왼쪽 스틱으로 조향하고 양쪽 트리거로 가속과 제동을 조절합니다.</p>
+</div></div>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="teaIcon" viewBox="0 0 24 24"><path d="M3 10c.4 6 3.4 9 9 9s8.6-3 9-9ZM8 21h8M8 7c1-2-1.8-2.8 0-5m4 5c1-2-1.8-2.8 0-5m4 5c1-2-1.8-2.8 0-5"/></symbol>
+ <symbol id="pourIcon" viewBox="0 0 24 24"><path d="M7 3h10v3H7zM8 6 5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-3-3M19 11q7 3 0 6M5 10 1 8l4 8M9 12h6m-6 3h6"/></symbol>
+ <symbol id="noteIcon" viewBox="0 0 24 24"><path d="M9 17.8V6l12-3v12m0-9L9 9"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="18" cy="15" rx="3" ry="2.4"/></symbol>
+ <symbol id="rainIcon" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 .4-8 6 6 0 0 1 11.3 1 3.5 3.5 0 1 1 .3 7H6Zm1 3-1 3m6-3-1 4m6-4-1 3"/></symbol>
+ <symbol id="cardIcon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M3 6l9 7 9-7M3 18l6-7m12 7-6-7"/></symbol>
+ <symbol id="albumIcon" viewBox="0 0 24 24"><path d="M3 5a11 11 0 0 1 9 1 11 11 0 0 1 9-1v14a14 14 0 0 0-9 1 14 14 0 0 0-9-1ZM12 6v14"/></symbol>
+ <symbol id="breathIcon" viewBox="0 0 24 24"><path d="M12 17C7 12 7 8 12 3c5 5 5 9 0 14ZM8.4 10A14 14 0 0 0 2 8c0 8 5 12 10 12s10-4 10-12a14 14 0 0 0-6.4 2"/></symbol>
+ <symbol id="mapIcon" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></symbol>
+ <symbol id="leftIcon" viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></symbol>
+ <symbol id="rightIcon" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+ <symbol id="speakerIcon" viewBox="0 0 24 24"><path d="M4 9h3l6-5v16l-6-5H4Zm12-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="silentIcon" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Zm14 1 5 5m0-5-5 5"/></symbol>
+</svg>
+<div id="rest" hidden>
+ <div class="calmUI restHeader">
+  <div id="spot">
+   <span id="season"></span>
+   <div class="row"><h2 id="spotName"></h2><button class="restIcon" id="pickSpot" title="쉼터 고르기" aria-label="쉼터 고르기"><svg><use href="#mapIcon"/></svg></button></div>
+   <button id="nextRide"><svg><use href="#play"/></svg><span id="nextText"></span></button>
+  </div>
+  <div class="skyBar">
+   <button id="skyClock" title="시간대와 노을 설정" aria-label="시간대와 노을 설정"><svg><use href="#sun"/></svg><span id="restTime"></span><small>⌄</small></button>
+   <button id="drizzle" aria-pressed="false" title="여우비 (V)"><svg><use href="#rainIcon"/></svg><span>여우비</span></button>
+   <button id="piano" aria-pressed="false" title="피아노 (N)"><svg><use href="#noteIcon"/></svg><span>피아노</span></button>
+   <button id="speaker" aria-label="소리 설정" title="소리 설정"><svg><use href="#speakerIcon"/></svg></button>
+   <button id="restExit" title="운전하기 (Esc)">운전하기 <svg><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+ <div id="sunPanel" class="calmUI" hidden>
+  <div class="between"><strong>햇빛</strong><button id="closeSun" aria-label="닫기">×</button></div>
+  <div id="restSuns"><button>한낮</button><button>늦은 오후</button><button>해 질 녘</button></div>
+  <button id="seeSunset"><svg><use href="#sun"/></svg><span>노을 기다리기</span><small>90초</small></button>
+ </div>
+ <div id="volumePanel" class="calmUI" hidden>
+  <div class="between"><strong>소리</strong><button id="restMute"></button></div>
+  <label>풍경과 피아노 <input type="range" min="0" max="100" value="75" id="quietVol"/></label>
+  <label>주행 소리 <input type="range" min="0" max="100" value="72" id="motorVol"/></label>
+ </div>
+ <div id="breathGuide" hidden><div id="petals"></div><div id="breathWord"></div></div>
+ <div class="calmUI restBottom">
+  <button class="stepSpot" id="prevSpot" aria-label="이전 쉼터"><svg><use href="#leftIcon"/></svg><span></span></button>
+  <div id="rituals">
+   <button id="pour"><svg><use href="#pourIcon"/></svg><span>차 따르기</span></button>
+   <button id="tray"><svg><use href="#teaIcon"/></svg><span>찻상 접기</span></button>
+   <button id="breathe"><svg><use href="#breathIcon"/></svg><span>숨 고르기</span></button>
+   <i></i>
+   <button id="post"><svg><use href="#cardIcon"/></svg><span>엽서 쓰기</span></button>
+   <button id="shelf"><svg><use href="#albumIcon"/></svg><span>엽서함</span></button>
+  </div>
+  <button class="stepSpot" id="nextSpot" aria-label="다음 쉼터"><span></span><svg><use href="#rightIcon"/></svg></button>
+ </div>
+</div>
+<div id="calmShade" hidden>
+ <div id="destinations" class="calmSheet" hidden>
+  <div class="between"><h2>어디에서 쉴까요</h2><button class="x" data-dismiss aria-label="닫기">×</button></div>
+  <p id="destHint">원하는 풍경을 누르면 바로 그곳에 앉습니다.</p>
+  <div id="destList"></div>
+  <div class="between" id="stopFoot"><button id="sitHere"><svg><use href="#teaIcon"/></svg> 여기서 쉬기</button><button id="driveNext"><svg><use href="#play"/></svg> 다음 쉼터까지 자동 주행</button></div>
+ </div>
+ <div id="postbox" class="calmSheet" hidden>
+  <div class="between"><h2 id="postTitle"></h2><button class="x" data-dismiss aria-label="닫기">×</button></div>
+  <div id="albumGrid"></div>
+  <div id="letter" hidden>
+   <canvas id="paper"></canvas>
+   <div class="between" id="captionBox"><input id="caption" type="text" maxlength="44" placeholder="오늘 기억하고 싶은 한 줄" autocomplete="off" aria-label="엽서에 적을 한 줄"/><button id="suggest">다른 문장</button></div>
+   <div class="between" id="actionsRow">
+    <button id="discard">삭제</button>
+    <button id="backAlbum">목록</button>
+    <div class="row">
+     <button id="print" class="secondary">사진으로 저장</button>
+     <button id="keep" class="primary">엽서함에 넣기</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<div id="softFade"></div>
+
+<div id="toast"></div>
+<div id="loading"><div class="pack"><div class="serif">그해의 길</div><div class="track"><div id="bar"></div></div><span id="phase">길을 준비하는 중</span></div></div>
+<noscript>게임을 실행하려면 JavaScript를 켜 주세요.</noscript><script>
+(async () => {
+ const packs=[{"url":"5b723bf39576fb.bin","len":4041564,"assets":[["assets/road_n.jpg","image/jpeg",2150280],["assets/trees-cedar.webp","image/webp",480324],["assets/stone.jpg","image/jpeg",303230],["assets/plaster.jpg","image/jpeg",262484],["assets/fields.jpg","image/jpeg",235669],["assets/trees-far-green.webp","image/webp",181430],["assets/trees-hedge.webp","image/webp",146002],["assets/trees-grass.webp","image/webp",129302],["assets/trees-far-pine.webp","image/webp",86388],["assets/stop-kr-village.jpg","image/jpeg",41678],["assets/stop-kr-lake.jpg","image/jpeg",24777]]},{"url":"439551202e4383.bin","len":4023341,"assets":[["assets/trees-pine.webp","image/webp",758440],["assets/ground.jpg","image/jpeg",578573],["assets/cliff.jpg","image/jpeg",519579],["assets/grass.jpg","image/jpeg",491935],["assets/dirt.jpg","image/jpeg",397012],["assets/trees-sakura.webp","image/webp",285888],["assets/tile.jpg","image/jpeg",241364],["assets/trees-reed.webp","image/webp",184140],["assets/trees-far-sakura.webp","image/webp",170156],["assets/trees-far-cedar.webp","image/webp",143146],["assets/path.jpg","image/jpeg",123947],["assets/stop-jp-grove.jpg","image/jpeg",49653],["assets/stop-jp-village.jpg","image/jpeg",44773],["assets/stop-kr-grove.jpg","image/jpeg",34735]]},{"url":"180a2fe3e48b56.bin","len":4032106,"assets":[["assets/road.jpg","image/jpeg",1438972],["assets/road2.jpg","image/jpeg",494561],["assets/rock_n.jpg","image/jpeg",484946],["assets/rock.jpg","image/jpeg",317202],["assets/treesBark.jpg","image/jpeg",286288],["assets/trees-green.webp","image/webp",249540],["assets/wood.jpg","image/jpeg",235307],["assets/trees-azalea.webp","image/webp",146594],["assets/trees-gold.webp","image/webp",134874],["assets/trees-wild.webp","image/webp",119842],["assets/stop-jp-field.jpg","image/jpeg",49051],["assets/stop-kr-field.jpg","image/jpeg",44046],["assets/stop-jp-lake.jpg","image/jpeg",30883]]},{"url":"f6fc9e5a1f15b3.bin","len":4623886,"assets":[["assets/sky7.hdr","application/octet-stream",4623886]]},{"url":"251dac2e2dc20b.bin","len":5403254,"assets":[["assets/sky5.hdr","application/octet-stream",5403254]]}]
+ const phase=document.querySelector('#phase'),bar=document.querySelector('#bar')
+ const total=packs.reduce((n,p)=>n+p.len,0)
+ let read=0
+ window.assets={}
+ const progress=()=>{
+  phase.textContent="풍경을 불러오는 중　"+Math.round(100*read/total)+"%"
+  bar.style.width=(read*8/total)+"%"
+ }
+ try {
+  progress()
+  await Promise.all(packs.map(async p=>{
+   const response=await fetch(p.url)
+   if(!response.ok)throw Error('HTTP '+response.status)
+   const dest=new Uint8Array(p.len)
+   const reader=response.body.getReader()
+   let pos=0
+   for(;;){
+    const {done,value}=await reader.read()
+    if(done)break
+    dest.set(value,pos);pos+=value.length;read+=value.length;progress()
+   }
+   if(pos!==p.len)throw Error('Incomplete download')
+   let i=0
+   for(const [path,type,n] of p.assets){
+    window.assets[path]=URL.createObjectURL(new Blob([dest.subarray(i,i+n)],{type}));i+=n
+   }
+  }))
+  phase.textContent='시동을 준비하는 중'
+  await new Promise((ok,fail)=>{
+   const script=document.createElement('script')
+   script.onload=ok;script.onerror=fail;script.src='game-e51bc61e53da5a.js';document.body.append(script)
+  })
+ } catch(e){
+  phase.textContent='불러오지 못했습니다. 연결을 확인해 주세요.'
+  const retry=document.createElement('button');retry.textContent='다시 시도';retry.onclick=()=>location.reload()
+  phase.parentNode.append(retry)
+ }
+})()</script></body></html>
